@@ -47,7 +47,19 @@ module Llm
       list = raw["inconsistencies"]
       return [] unless list.is_a?(Array)
 
-      list.filter_map { |item| item.to_s.strip.presence }
+      list.filter_map do |item|
+        text = inconsistency_text(item)
+        next nil if text.empty?
+
+        text
+      end
+    end
+
+    def inconsistency_text(item)
+      return item.to_s.strip unless item.is_a?(Hash)
+
+      normalized = item.transform_keys(&:to_s)
+      normalized["reason"].to_s.strip
     end
 
     def deep_symbolize(value)

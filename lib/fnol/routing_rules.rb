@@ -7,11 +7,8 @@ module Fnol
       claim_type = extracted.dig(:otherMandatoryFields, :claimType).to_s
       estimated_damage = Validation.parse_money(extracted.dig(:assetDetails, :estimatedDamage))
 
-      if missing.any? || inconsistencies.any?
-        details = []
-        details << "Missing fields: #{missing.join(", ")}" if missing.any?
-        details << "Inconsistencies: #{inconsistencies.join(", ")}" if inconsistencies.any?
-        return [ "Manual review", details.join(". ") + "." ]
+      if missing.any?
+        return [ "Manual review", "Missing fields: #{missing.join(", ")}." ]
       end
 
       if description.match?(Definitions::INVESTIGATION_PATTERN)
@@ -24,6 +21,10 @@ module Fnol
 
       if estimated_damage && estimated_damage < Definitions::FAST_TRACK_THRESHOLD
         return [ "Fast-track", "Estimated damage #{format_currency(estimated_damage)} is below #{format_currency(Definitions::FAST_TRACK_THRESHOLD)}." ]
+      end
+
+      if inconsistencies.any?
+        return [ "Manual review", "Inconsistencies: #{inconsistencies.join(", ")}." ]
       end
 
       [ "Standard Queue", "No escalation rules triggered; routed to standard workflow." ]

@@ -21,7 +21,7 @@ module Llm
         model: @model,
         messages: messages,
         response_format: response_format,
-        temperature: 0.1
+        temperature: 0
       }.to_json
 
       response = Net::HTTP.start(API_URI.host, API_URI.port, use_ssl: true) do |http|

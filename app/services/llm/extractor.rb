@@ -46,7 +46,7 @@ module Llm
       [
         {
           role: "system",
-          content: "Extract FNOL fields and true inconsistencies only. An inconsistency is a direct contradiction between extracted fields and the narrative (e.g., time mismatch, future date vs report context, severity vs damage amount). Do NOT flag missing data, formatting issues, or subjective completeness. If unsure, return an empty inconsistencies list. Return only JSON, no markdown. Use this schema: #{schema_for_prompt}"
+          content: "Extract FNOL fields and true inconsistencies only. An inconsistency must be a direct contradiction between two statements in the input. Do NOT flag missing data, assumptions, risk signals, unusual patterns, formatting issues, or subjective judgments. If no clear contradiction exists, return an empty inconsistencies list. Return only JSON, no markdown. Use this schema exactly: #{schema_for_prompt}"
         },
         {
           role: "user",
